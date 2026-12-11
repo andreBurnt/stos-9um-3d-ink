@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "villa_commit": "7b71d13",
+  "source": "scrollprize.org/docs/34_prizes.md (PR #2912) + day1-reserved-z-ranges-and-provenance-2026-12-05.md",
+  "reserved_grand_prize_2027": {
+    "PHerc0125": { "volume": "20250821151825", "voxel_um": 9.362, "shape_zyx": [20840, 8387, 8387], "z_reserved_start": 13893, "z_reserved_end": 20840 },
+    "PHerc0191": { "volume": "20250821151635", "voxel_um": 9.362, "shape_zyx": [18977, 8387, 8387], "z_reserved_start": 12651, "z_reserved_end": 18977 },
+    "PHerc0211": { "volume": "20250821151803", "voxel_um": 9.362, "shape_zyx": [19416, 7948, 7948], "z_reserved_start": 12944, "z_reserved_end": 19416 },
+    "PHerc0257": { "volume": "20250821151750", "voxel_um": 9.362, "shape_zyx": [18872, 8388, 8388], "z_reserved_start": 12581, "z_reserved_end": 18872 },
+    "PHerc0268": { "volume": "20251110183117", "voxel_um": 8.640, "shape_zyx": [14833, 12145, 12145], "z_reserved_start": 9888, "z_reserved_end": 14833 },
+    "PHerc0358": { "volume": "20250821151737", "voxel_um": 9.362, "shape_zyx": [14744, 7783, 7783], "z_reserved_start": 9829, "z_reserved_end": 14744 },
+    "PHerc0800": { "volume": "20250521135224", "voxel_um": 8.640, "shape_zyx": [24298, 9867, 9867], "z_reserved_start": 16198, "z_reserved_end": 24298 },
+    "PHerc0813": { "volume": "20250821151723", "voxel_um": 9.362, "shape_zyx": [16993, 7947, 7947], "z_reserved_start": 11328, "z_reserved_end": 16993 },
+    "PHerc0826": { "volume": "20250821151701", "voxel_um": 9.362, "shape_zyx": [16920, 8169, 8169], "z_reserved_start": 11280, "z_reserved_end": 16920 },
+    "PHerc1203": { "volume": "20250820131727", "voxel_um": 9.362, "shape_zyx": [18977, 6844, 6844], "z_reserved_start": 12651, "z_reserved_end": 18977 },
+    "PHerc1218": { "volume": "20250521120456", "voxel_um": 8.640, "shape_zyx": [23247, 7593, 7593], "z_reserved_start": 15498, "z_reserved_end": 23247 },
+    "PHerc1447": { "volume": "20250521151220", "voxel_um": 8.640, "shape_zyx": [24297, 8343, 8343], "z_reserved_start": 16198, "z_reserved_end": 24297 },
+    "PHerc1545": { "volume": "20250821151648", "voxel_um": 9.362, "shape_zyx": [20961, 7506, 7506], "z_reserved_start": 13974, "z_reserved_end": 20961 }
+  },
+  "clean_training_scrolls": {
+    "PHerc0139":   { "volume": "20250728140407", "voxel_um": 9.362, "s3_zarr": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr" },
+    "PHerc0814":   { "volume": "20250804134230", "voxel_um": 9.362, "s3_zarr": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr" },
+    "PHerc0500P2": { "volume": "20250820143440", "voxel_um": 9.362, "s3_zarr": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr" },
+    "PHerc0009B":  { "volume": "20250521125136", "voxel_um": 8.640, "s3_zarr": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr" },
+    "PHerc0343P":  { "volume": "20250521134555", "voxel_um": 8.640, "s3_zarr": "PHerc0343P/volumes/20250521134555-8.640um-1.2m-116keV-masked.zarr" },
+    "PHerc0172":   { "volume": "20241024131838", "voxel_um": 7.910, "s3_zarr": "PHerc0172/volumes/20241024131838-7.91um-53keV-masked.zarr" },
+    "PHerc1667":   { "volume": "20251217075048", "voxel_um": 2.399, "s3_zarr": "PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr" },
+    "PHercParis4": { "volume": "20260323153942", "voxel_um": 2.400, "s3_zarr": "PHercParis4/volumes/20260323153942-2.400um-0.2m-137keV-masked.zarr" }
+  },
+  "eval_only_scrolls": {
+    "PHerc0841": {
+      "volume_9um": "20250821151531",
+      "voxel_um_9um": 9.366,
+      "volume_2um": "20260319124803",
+      "voxel_um_2um": 2.403,
+      "notes": "PR #2877 held-out surface benchmark — NEVER train on PHerc0841"
+    }
+  }
+}

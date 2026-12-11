@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.DS_Store
+*.png
+*.tif
+*.tiff
+*.parquet
+*.pt
+*.pth
+*.sqlite
+runs/
+data/
+cache/
+models/
+outputs/

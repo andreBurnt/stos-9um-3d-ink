@@ -1,0 +1,79 @@
+{
+  "results": [
+    {
+      "checkpoint": "lift9_v11a_ema_release.pt",
+      "checkpoints": [
+        "lift9_v11a_ema_release.pt"
+      ],
+      "checkpoint_sha256": [
+        "e703d85be18086f1177a9b1486e2804881da005c4c0c1f861d748a1a74236ba2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "update": 3000,
+      "crop_side": 256,
+      "base_stride": 4,
+      "input_upsample": 1,
+      "mode": "blend",
+      "tta": "none",
+      "scan": "9.366um",
+      "segments": {
+        "20260220213127-w00": {
+          "band_max_auc": 0.5769,
+          "between_core_band_auc": 0.6012,
+          "ink_fraction": 0.2405,
+          "neg_prob_mean": 0.0965,
+          "point_auc": 0.5813,
+          "points": 30905,
+          "pos_prob_mean": 0.1076,
+          "windows": 276,
+          "within_core_band_auc": 0.5305
+        },
+        "20260220214732-auto_grown_20260220144552896": {
+          "band_max_auc": 0.5814,
+          "between_core_band_auc": 0.5929,
+          "ink_fraction": 0.3261,
+          "neg_prob_mean": 0.0929,
+          "point_auc": 0.589,
+          "points": 18750,
+          "pos_prob_mean": 0.1074,
+          "windows": 196,
+          "within_core_band_auc": 0.5665
+        },
+        "20260221022814-auto_grown_20260220174252405": {
+          "band_max_auc": 0.6037,
+          "between_core_band_auc": 0.6533,
+          "ink_fraction": 0.2363,
+          "neg_prob_mean": 0.1181,
+          "point_auc": 0.5575,
+          "points": 10558,
+          "pos_prob_mean": 0.1438,
+          "windows": 101,
+          "within_core_band_auc": 0.5267
+        }
+      },
+      "mean_over_segments": {
+        "band_max_auc": 0.5873,
+        "between_core_band_auc": 0.6158,
+        "neg_prob_mean": 0.1025,
+        "point_auc": 0.5759,
+        "pos_prob_mean": 0.1196,
+        "within_core_band_auc": 0.5412
+      },
+      "offsets": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "block_size": 64
+    }
+  ],
+  "source": "eval_pherc0841 --save-preds meta (machine paths reduced to file names)"
+}

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linc-vesuvius"
+version = "0.8.0"
+description = "Lift9 3D ink detection for the Vesuvius Challenge, with an official-parity PHerc0841 evaluator (Track A)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE.villa"]
+requires-python = ">=3.14,<3.15"  # same window as ScrollPrize/villa's `vesuvius` package at the pinned commit
+authors = [{ name = "LINC Innovations" }]
+keywords = ["vesuvius-challenge", "ink-detection", "3d", "ct", "herculaneum", "pytorch"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+# Exact pins: the environment the release numbers and the test suite were produced with.
+# torch==2.12.1 also matches the CUDA build 2.12.1+cu126 (PEP 440 ignores local labels for `==`).
+dependencies = [
+    "torch==2.12.1",
+    "numpy==2.4.6",
+    "scipy==1.18.0",
+    "pyarrow==26.0.1",
+    "zarr==2.18.7",
+    "numcodecs==0.15.2",
+    # Not from PyPI. Build both from ScrollPrize/villa at 7b71d1392ce4a107cc6fe25268beae66f2ba6b33,
+    # with third_party/villa/surface_benchmark.py copied into it first (README "Install"; the Dockerfile does it).
+    "vesuvius==0.2.4",
+    "vc-reader==0.1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[project.scripts]
+linc-eval-pherc0841 = "linc_vesuvius.eval_pherc0841:main"
+linc-lift9-lift = "linc_vesuvius.lift_runner:main"
+linc-lift9-train = "linc_vesuvius.colab_train_lift9:main"
+
+[project.urls]
+"Upstream (villa)" = "https://github.com/ScrollPrize/villa"
+"Base checkpoint" = "https://huggingface.co/scrollprize/stos"
+"Vesuvius Challenge" = "https://scrollprize.org"
+
+[tool.setuptools]
+packages = ["linc_vesuvius"]
+
+[tool.setuptools.package-data]
+linc_vesuvius = ["reserved_regions.json"]  # read by guard.py at import time
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
