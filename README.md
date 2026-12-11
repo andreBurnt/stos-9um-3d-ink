@@ -4,8 +4,8 @@ Lift9 fine-tunes ScrollPrize's `stos` 3D ink model on 2D ink labels that have be
 papyrus surface normal, on human 3D scribbles, and on depth-resolved soft targets from the 2.4 µm scans of two
 training scrolls. It is scored on the held-out PHerc0841 9.366 µm benchmark by an evaluator that reuses
 upstream's `surface_benchmark` points, normals and AUC, and that is tested for parity against upstream's scoring
-path. This repository is the reproducible package for the Vesuvius Challenge **$20k Monthly Progress Prize**
-(December 2026) and the **$150k 3D Ink Detection Prize**.
+path. This repository provides reproducible open-source weights, training and evaluation code, and benchmark results
+for 3D ink detection in the Vesuvius Challenge.
 
 | | |
 |---|---|
