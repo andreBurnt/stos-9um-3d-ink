@@ -8,7 +8,15 @@ from linc_vesuvius.colab_train_lift9 import Lift9CropDataset
 from linc_vesuvius.guard import guard_sha
 from linc_vesuvius.mil_model import (OFFSETS_VOX9, PriorEMA, ScoreMemoryBank, lift9_v6_batch_loss, lift9_v8_distill_loss,
                                      sample_normal_ray_logits)
-from tests.test_colab_script import _fake_volume_io, _lo_url, _tier2_builder, _write_lift9, _write_tier2
+try:
+    from tests.test_colab_script import _fake_volume_io, _lo_url, _tier2_builder, _write_lift9, _write_tier2
+except ModuleNotFoundError:
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location("_test_colab_script", Path(__file__).with_name("test_colab_script.py"))
+    _mod = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_mod)
+    _fake_volume_io, _lo_url, _tier2_builder, _write_lift9, _write_tier2 = (
+        _mod._fake_volume_io, _mod._lo_url, _mod._tier2_builder, _mod._write_lift9, _mod._write_tier2,
+    )
 
 
 def _crop(frac, seed, n=300):
