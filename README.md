@@ -20,9 +20,12 @@ path. This repository is the reproducible package for the Vesuvius Challenge **$
 ## Scoreboard
 
 PHerc0841 9.366 µm, official Gaussian-blended protocol (`--mode blend --tta none`, see below), bf16 autocast.
-These numbers were measured with this code on Apple-silicon MPS; the release rows are re-run in the Docker CUDA
-image before submission. Every row scores the identical 60,213 points (mesh indices, labels and block ids are
-checked equal), so all comparisons are paired. AUC is the mean over the three labelled segments.
+These numbers were measured with this code on Apple-silicon MPS. Clean-clone NVIDIA CUDA (Tesla T4, PyTorch
+2.14.1+cu130) reproduction of this public repo + published Hugging Face weights matches MPS to ≤ 0.0003 across all
+metrics: base band-max 0.5451 / between-core 0.5375; v8b point 0.5706 / band-max 0.5822 (+3.7 [−0.1, +7.6],
+p = 0.028) / between-core 0.6187 (+8.1 [+2.4, +13.9], p = 0.002) / within-core 0.5345. Every row scores the
+identical 60,213 points (mesh indices, labels and block ids are checked equal), so all comparisons are paired. AUC
+is the mean over the three labelled segments.
 
 | model (step) | change | crop | point AUC | band-max AUC | within-core band AUC | between-core band AUC | band-max Δ vs base, 95 % CI, p | between-core Δ vs base | checkpoint sha256 |
 |---|---|---|---:|---:|---:|---:|---|---|---|
